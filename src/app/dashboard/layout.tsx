@@ -16,39 +16,43 @@ export default function DashboardLayout({
   };
 
   return (
-    <div className="d-flex vh-100 bg-light">
-      {/* Barra Lateral (Sidebar) */}
-      <div className="bg-dark text-white p-3 d-flex flex-column shadow" style={{ width: "260px" }}>
-        <h5 className="border-bottom border-secondary pb-3 mb-4 fw-bold mt-2">
-          Sindicato Panel
-        </h5>
+    <div className="d-flex flex-column flex-md-row vh-100 bg-light">
+      <style>{`
+        .sidebar-responsive { width: 100%; }
+        @media (min-width: 768px) { 
+          .sidebar-responsive { width: 260px; min-height: 100vh; } 
+        }
+      `}</style>
+
+      {/* Menú adaptable: Superior en Móvil / Lateral en PC */}
+      <div className="sidebar-responsive bg-dark text-white p-3 d-flex flex-md-column justify-content-between shadow-sm">
+        <div className="d-flex justify-content-between align-items-center mb-md-4 border-bottom border-secondary pb-md-3">
+          <h5 className="fw-bold m-0 mt-md-2">Sindicato Panel</h5>
+          
+          {/* Botón Salir visible solo en móvil */}
+          <button onClick={handleLogout} className="btn btn-outline-light btn-sm fw-semibold d-md-none">
+            Salir
+          </button>
+        </div>
         
-        <ul className="nav flex-column mb-auto">
+        <ul className="nav flex-column mb-auto d-none d-md-flex">
           <li className="nav-item mb-2">
             <a href="/dashboard" className="nav-link text-white bg-primary rounded fw-semibold shadow-sm">
               📅 Calendario Reservas
             </a>
           </li>
-          <li className="nav-item mb-2">
-            <a href="#" className="nav-link text-white-50 hover-text-white">
-              🏠 Estado Cabañas
-            </a>
-          </li>
         </ul>
 
-        <hr className="border-secondary" />
-        
-        {/* Botón de Cerrar Sesión */}
-        <button 
-          onClick={handleLogout}
-          className="btn btn-outline-light btn-sm w-100 fw-semibold"
-        >
-          Cerrar Sesión
-        </button>
+        <div className="d-none d-md-block">
+          <hr className="border-secondary" />
+          <button onClick={handleLogout} className="btn btn-outline-light btn-sm w-100 fw-semibold">
+            Cerrar Sesión
+          </button>
+        </div>
       </div>
 
-      {/* Contenido Principal (Aquí cambiarán las páginas) */}
-      <div className="flex-grow-1 overflow-auto p-4">
+      {/* Contenido Principal */}
+      <div className="flex-grow-1 overflow-auto p-3 p-md-4">
         {children}
       </div>
     </div>
